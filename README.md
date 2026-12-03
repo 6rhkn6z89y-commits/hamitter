@@ -42,6 +42,7 @@ input.i{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:15p
 .rs{font-size:11px;color:var(--mu);text-align:right;margin:-2px 14px 4px}.rs.rd{color:var(--ac)}
 .dmbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--bd);border-bottom:0;z-index:4}
 @media(max-width:900px){.dmbar{bottom:calc(54px + env(safe-area-inset-bottom,0px))}}
+.pnl{padding:8px 16px 0;color:var(--mu);font-size:13px;font-weight:700}.act .pn.on,.rtl .pn.on{color:var(--ac);filter:none}.rtl .pn{margin-left:8px}
 </style></head><body>
 <div id="app"><nav id="nav"></nav><main><div id="top"></div><div id="list"><div class="emp">불러오는 중…</div></div></main><aside id="side"></aside></div>
 <div class="bn" id="bn"></div><div id="modal"></div>
@@ -91,19 +92,31 @@ const byH=h=>Object.keys(U).find(k=>U[k].handle===h);
 function idx(){RC={};RT={};for(const p of Object.values(P)){if(p.reply)RC[p.reply]=(RC[p.reply]||0)+1;const o=p.rt||p.quote;if(o)RT[o]=(RT[o]||0)+1}}
 function media(m){if(!m||!m.length)return'';return`<div class="md ${m.length>1?'g2':''}">${m.map(x=>x.v?`<video src="${esc(x.u)}" controls playsinline></video>`:`<img src="${esc(x.u)}" loading="lazy" alt="">`).join('')}</div>`}
 function card(p,emb){
- if(p.rt){const o=P[p.rt];return`<div class="rtl">🔁 ${esc(nm(p.uid))}님이 리포스트했어요</div>`+(o?card(o):'<div class="x">삭제된 게시물입니다</div>')}
+ if(p.rt){const o=P[p.rt];return`<div class="rtl">🔁 ${esc(nm(p.uid))}님이 리포스트했어요${p.uid===me.id?` <span class="pn ${ME().pinned===p.id?'on':''}" data-a="pin" data-id="${p.id}" style="cursor:pointer" title="프로필에 고정">📌</span>`:''}</div>`+(o?card(o):'<div class="x">삭제된 게시물입니다</div>')}
  const me_=me.id,lkd=(p.likes||[]).includes(me_),rt=L().some(x=>x.rt===p.id&&x.uid===me_),bm=(ME().bookmarks||[]).includes(p.id);
  const par=p.reply&&P[p.reply]?`<div class="mu">↪ @${esc(hd(P[p.reply].uid))}님에게 보내는 답글</div>`:'';
  let q='';if(p.quote){const o=P[p.quote];q=o?`<div class="qt" data-a="open" data-id="${o.id}"><div class="nm">${av(o.uid,'sm')} <b>${esc(nm(o.uid))}</b> <span class="mu">@${esc(hd(o.uid))} · ${ago(o.ts)}</span></div><div class="tx">${lk(o.text)}</div>${media(o.media)}</div>`:'<div class="qt mu">삭제된 게시물입니다</div>'}
  if(emb)return`<div class="qt"><b>${esc(nm(p.uid))}</b> <span class="mu">@${esc(hd(p.uid))}</span><div class="tx">${lk(p.text)}</div></div>`;
  return`<article class="post" data-a="open" data-id="${p.id}">${av(p.uid)}<div class="pb"><div class="nm"><b data-a="prof" data-id="${esc(p.uid)}">${esc(nm(p.uid))}</b> <span class="mu">@${esc(hd(p.uid))} · ${ago(p.ts)}</span></div>${par}<div class="tx">${lk(p.text)}</div>${media(p.media)}${q}
- <div class="act"><span data-a="reply" data-id="${p.id}">💬 ${RC[p.id]||''}</span><span class="r ${rt?'on':''}" data-a="rtm" data-id="${p.id}">🔁 ${RT[p.id]||''}</span><span class="l ${lkd?'on':''}" data-a="like" data-id="${p.id}">${lkd?'❤️':'🤍'} ${(p.likes||[]).length||''}</span><span class="b ${bm?'on':''}" data-a="bm" data-id="${p.id}">${bm?'🔖':'📑'}</span><span data-a="share" data-id="${p.id}">📤</span>${p.uid===me_?`<span data-a="del" data-id="${p.id}">🗑️</span>`:''}</div></div></article>`}
+ <div class="act"><span data-a="reply" data-id="${p.id}">💬 ${RC[p.id]||''}</span><span class="r ${rt?'on':''}" data-a="rtm" data-id="${p.id}">🔁 ${RT[p.id]||''}</span><span class="l ${lkd?'on':''}" data-a="like" data-id="${p.id}">${lkd?'❤️':'🤍'} ${(p.likes||[]).length||''}</span><span class="b ${bm?'on':''}" data-a="bm" data-id="${p.id}">${bm?'🔖':'📑'}</span><span data-a="share" data-id="${p.id}">📤</span>${p.uid===me_?`<span class="pn ${ME().pinned===p.id?'on':''}" data-a="pin" data-id="${p.id}" title="프로필에 고정">📌</span><span data-a="del" data-id="${p.id}">🗑️</span>`:''}</div></div></article>`}
 function cmp(c,ph,btn){return`<div class="cmp">${av(me.id)}<div class="cb"><textarea id="t-${c}" data-c="${c}" maxlength="280" placeholder="${ph}"></textarea><div class="pv" id="pv-${c}"></div><div class="cr">${assets?`<label>📷<input type="file" hidden multiple accept="image/*,video/*" data-f="${c}"></label>`:'<span style="margin-right:auto"></span>'}<span class="mu" id="n-${c}">280</span><button class="btn ac" data-a="send" data-id="${c}">${btn}</button></div></div></div>`}
 const hdr=(t,b)=>`<div class="hd">${b?'<span style="cursor:pointer" data-a="back">←</span>':''}${t}</div>`;
 const tabs=(a,cur,act)=>`<div class="tabs">${a.map(x=>`<div class="${x[0]===cur?'on':''}" data-a="${act}" data-id="${x[0]}">${x[1]}</div>`).join('')}</div>`;
 function userRow(u){const f=(ME().following||[]).includes(u);return`<div class="ur" data-a="prof" data-id="${esc(u)}">${av(u)}<div style="flex:1"><b>${esc(nm(u))}</b><div class="mu">@${esc(hd(u))}</div><div class="mu">${esc(U[u].bio||'')}</div></div>${u!==me.id?`<button class="btn ${f?'ol':''}" data-a="fol" data-id="${esc(u)}">${f?'팔로잉':'팔로우'}</button>`:''}</div>`}
-function trends(){const c={},cut=Date.now()-864e5;let any=false;for(const p of L()){if(p.rt)continue;for(const m of (p.text||'').matchAll(/(?:^|\s)#([\w가-힣]+)/g)){c[m[1]]=(c[m[1]]||0)+1;if(p.ts>cut)any=true}}
- const t=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6);return`<div class="box2"><h3>실시간 트렌드</h3>${t.length?t.map((x,i)=>`<div class="tr" data-a="tag" data-v="${esc(x[0])}"><div class="mu">${i+1} · 트렌드</div><b>#${esc(x[0])}</b><div class="mu">게시물 ${x[1]}개</div></div>`).join(''):'<div class="x">아직 해시태그가 없어요</div>'}</div>`}
+function trends(){
+  const cut=Date.now()-864e5,sc={},np={},stop=new Set(['그리고','그냥','진짜','너무','정말','오늘','내일','어제','이거','저거','그거','우리','나는','내가','하는','있는','없는','같은','그런','이런','the','and','you','that','this','with','for','are','was','have','but','not']);
+  const norm=w=>{w=w.toLowerCase();if(w.length>=3)w=w.replace(/(에서|으로|하고|입니다|이다|은|는|이|가|을|를|에|의|도|로|과|와|만|요|다)$/,'');return w};
+  for(const p of L()){
+    if(p.rt||p.ts<cut)continue;
+    const w=1+((p.likes||[]).length+(RC[p.id]||0)+(RT[p.id]||0))*.5,txt=p.text||'',seen=new Set();
+    for(const m of txt.matchAll(/(?:^|\s)#([\w가-힣]+)/g))seen.add('#'+m[1].toLowerCase());
+    const plain=txt.replace(/https?:\/\/\S+/g,' ').replace(/(?:^|\s)[#@][\w가-힣]+/g,' ');
+    for(const m of plain.matchAll(/[\w가-힣]{2,}/g)){const k=norm(m[0]);if(k.length<2||/^\d+$/.test(k)||stop.has(k))continue;seen.add(k)}
+    seen.forEach(k=>{sc[k]=(sc[k]||0)+w;np[k]=(np[k]||0)+1})
+  }
+  const t=Object.keys(sc).filter(k=>k[0]==='#'||np[k]>=2).sort((a,b)=>sc[b]-sc[a]).slice(0,6);
+  return`<div class="box2"><h3>실시간 트렌드</h3>${t.length?t.map((x,i)=>`<div class="tr" data-a="${x[0]==='#'?'tag':'kw'}" data-v="${esc(x[0]==='#'?x.slice(1):x)}"><div class="mu">${i+1} · ${x[0]==='#'?'해시태그':'키워드'}</div><b>${esc(x)}</b><div class="mu">최근 24시간 게시물 ${np[x]}개</div></div>`).join(''):'<div class="x">최근 24시간 동안 겹치는 키워드가 아직 없어요</div>'}</div>`
+}
 function who(){const f=ME().following||[],l=Object.keys(U).filter(u=>u!==me.id&&!f.includes(u)).slice(0,4);return`<div class="box2"><h3>팔로우 추천</h3>${l.length?l.map(userRow).join(''):'<div class="x">추천할 계정이 없어요</div>'}</div>`}
 const seen=()=>{try{return +localStorage.getItem('seen')||0}catch(e){return 0}};
 const unread=()=>N.filter(n=>n.ts>seen()).length;
@@ -134,7 +147,7 @@ function paint(){if(!ready||!ME())return;const t=V.t,l=$('list');let h='';const 
  else if(t==='bm')h=(ME().bookmarks||[]).map(i=>P[i]).filter(Boolean).map(p=>card(p)).join('')||'<div class="emp">저장한 게시물이 없어요</div>';
  else if(t==='flist'){const u=U[V.u],a=V.k==='f'?(u.following||[]):Object.keys(U).filter(k=>(U[k].following||[]).includes(V.u));h=a.filter(k=>U[k]).map(userRow).join('')||'<div class="emp">아직 없어요</div>'}
  else if(t==='post'){const p=P[V.id];h=p?`<div style="border-bottom:1px solid var(--bd)">${card(p)}</div>`+L().filter(x=>x.reply===V.id).reverse().map(x=>card(x)).join(''):'<div class="emp">삭제된 게시물입니다</div>'}
- else if(t==='prof'){const u=V.u,a=L().filter(p=>{if(PT==='l')return(p.likes||[]).includes(u);if(p.uid!==u)return false;if(PT==='r')return!!p.reply;if(PT==='m')return(p.media||[]).length>0;return!p.reply});h=a.map(p=>card(p)).join('')||'<div class="emp">아직 없어요</div>'}
+ else if(t==='prof'){const u=V.u,a=L().filter(p=>{if(PT==='l')return(p.likes||[]).includes(u);if(p.uid!==u)return false;if(PT==='r')return!!p.reply;if(PT==='m')return(p.media||[]).length>0;return!p.reply});const pid=(U[u]||{}).pinned,pp=PT==='p'&&pid&&P[pid]&&P[pid].uid===u?P[pid]:null;h=(pp?'<div class="pnl">📌 고정된 게시물</div>'+card(pp):'')+a.filter(p=>!pp||p.id!==pp.id).map(p=>card(p)).join('')||'<div class="emp">아직 없어요</div>'}
  const dv=$('dm'),dval=dv?dv.value:'',dfoc=document.activeElement===dv;l.innerHTML=h;shell();if(t==='msgs'&&V.p){const ni=$('dm');if(ni){ni.value=dval;if(dfoc)ni.focus()}window.scrollTo(0,document.body.scrollHeight)}}
 function refresh(){if(!ready)return;if(!me){let s;try{s=JSON.parse(localStorage.getItem('acct'))}catch(e){}if(s&&U[s.id]&&U[s.id].pin===s.h)return enter(s.id,s.h);if(V.t!=='auth')go('auth');return}if(!ME())return;idx();paint()}
 async function notify(to,type,post){if(to&&to!==me.id)await db.collection('notifs').add({to,from:me.id,type,post:post||'',ts:Date.now()})}
@@ -148,6 +161,7 @@ const A={
  tab:id=>{TAB=id;go('home')},ptab:id=>{PT=id;V.t==='prof'&&go('prof',{u:V.u})},mclose:()=>modal(''),noop:()=>{},
  open:id=>go('post',{id,prev:V}),prof:id=>go('prof',{u:id,prev:V}),fl:id=>go('flist',{u:V.u,k:id,prev:V}),edit:()=>go('edit',{prev:V}),
  hdl:(i,t)=>{const u=byH(t.dataset.v);u&&go('prof',{u})},tag:(i,t)=>go('explore',{q:'#'+t.dataset.v}),
+ kw:(i,t)=>go('explore',{q:t.dataset.v}),
  theme:()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'},
  amode:id=>go('auth',{m:id}),logout:()=>{try{localStorage.removeItem('acct')}catch(e){}location.reload()},
  dologin:async()=>{const id=$('ai').value.trim().toLowerCase(),pin=$('ap').value,e=$('ae'),u=U[id];if(!/^\d{4}$/.test(pin)){e.textContent='핀번호는 숫자 4자리예요';return}const h=await hs(id+pin);if(!u||u.pin!==h){e.textContent='아이디 또는 핀번호가 맞지 않아요';return}enter(id,h)},
@@ -155,6 +169,7 @@ const A={
  like:async id=>{const p=P[id],on=!(p.likes||[]).includes(me.id);await upd('posts/'+id,{likes:tog(p.likes,me.id)});on&&notify(p.uid,'like',id)},
  bm:id=>upd('users/'+me.id,{bookmarks:tog(ME().bookmarks,id)}),
  share:async id=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);alert('링크를 복사했어요')}catch(e){alert('복사하지 못했어요')}},
+ pin:async id=>{await upd('users/'+me.id,{pinned:ME().pinned===id?'':id})},
  del:async id=>{if(confirm('이 게시물을 삭제할까요?')){await db.doc('posts/'+id).delete();V.t==='post'&&go('home')}},
  fol:async id=>{const f=ME().following||[],on=!f.includes(id);await upd('users/'+me.id,{following:tog(f,id)});on&&notify(id,'follow')},
  dm:id=>go('msgs',{p:id,prev:V}),
