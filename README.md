@@ -1,1 +1,179 @@
-# hamitter
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X 클론</title>
+<style>
+:root{--bg:#fff;--fg:#0f1419;--mu:#536471;--bd:#eff3f4;--ac:#1d9bf0;--hv:#f7f9f9;--rd:#f4212e;--gr:#00ba7c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#e7e9ea;--mu:#71767b;--bd:#2f3336;--hv:#080808;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#e7e9ea;--mu:#71767b;--bd:#2f3336;--hv:#080808;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+#app{display:flex;max-width:1100px;margin:auto;min-height:100vh}
+nav{width:240px;padding:8px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+nav .logo{font-size:30px;font-weight:900;padding:8px 14px}
+nav a,.bn a{display:flex;gap:14px;align-items:center;padding:11px 14px;border-radius:30px;font-size:19px;cursor:pointer;position:relative}
+nav a:hover{background:var(--hv)}nav a.on{font-weight:800}
+.dot{background:var(--ac);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;font-weight:700}
+main{flex:1;min-width:0;border-inline:1px solid var(--bd);max-width:600px}
+aside{width:300px;padding:12px 16px}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);padding:12px 16px;font-size:19px;font-weight:800;display:flex;gap:14px;align-items:center;z-index:5;border-bottom:1px solid var(--bd)}
+.tabs{display:flex;border-bottom:1px solid var(--bd)}.tabs div{flex:1;text-align:center;padding:14px;cursor:pointer;color:var(--mu);font-weight:600}.tabs div.on{color:var(--fg);font-weight:800;box-shadow:inset 0 -4px var(--ac)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;color:#fff;font-weight:800;display:grid;place-items:center;cursor:pointer}.av.big{width:84px;height:84px;font-size:34px}.av.sm{width:22px;height:22px;font-size:11px}
+.post{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd);cursor:pointer}.post:hover{background:var(--hv)}
+.pb{flex:1;min-width:0}.nm b{cursor:pointer}.mu{color:var(--mu)}.tx{white-space:pre-wrap;word-wrap:break-word;margin:2px 0}
+.tx a{color:var(--ac);cursor:pointer}.rtl{padding:8px 16px 0 56px;color:var(--mu);font-size:13px;font-weight:700}
+.md{display:grid;gap:2px;margin-top:8px;border-radius:16px;overflow:hidden;border:1px solid var(--bd)}.md.g2{grid-template-columns:1fr 1fr}
+.md img,.md video{width:100%;max-height:360px;object-fit:cover;display:block}
+.qt{border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:8px}
+.act{display:flex;justify-content:space-between;max-width:420px;margin-top:6px;color:var(--mu)}
+.act span{cursor:pointer;padding:4px 6px;border-radius:20px;font-size:13px}.act span:hover{background:var(--hv);color:var(--ac)}.act .l.on{color:var(--rd)}.act .r.on{color:var(--gr)}.act .b.on{color:var(--ac)}
+.cmp{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd)}.cb{flex:1}
+textarea,input.i{width:100%;background:transparent;color:var(--fg);border:0;outline:0;font:inherit;font-size:18px;resize:none;min-height:56px}
+input.i{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:15px;min-height:0;margin:4px 0}
+.cr{display:flex;align-items:center;gap:10px;justify-content:flex-end}.cr label{cursor:pointer;font-size:20px;margin-right:auto}
+.btn{background:var(--fg);color:var(--bg);border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:15px}.btn.ac{background:var(--ac);color:#fff}.btn.ol{background:transparent;color:var(--fg);border:1px solid var(--mu)}
+.pv{display:flex;gap:6px;flex-wrap:wrap}.pv img,.pv video{height:70px;border-radius:8px}
+.srch{margin:10px 16px;width:calc(100% - 32px)}.box2{background:var(--hv);border-radius:16px;border:1px solid var(--bd);margin-bottom:14px;overflow:hidden}.box2 h3{margin:0;padding:12px 16px}
+.tr{padding:8px 16px;cursor:pointer}.tr:hover{background:var(--bd)}.ur{display:flex;gap:10px;align-items:center;padding:10px 16px;cursor:pointer}
+.ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20}.bx{background:var(--bg);border-radius:16px;width:min(540px,94vw);max-height:90vh;overflow:auto}
+.bub{max-width:75%;padding:8px 12px;border-radius:18px;margin:4px 12px;background:var(--bd)}.bub.me{background:var(--ac);color:#fff;margin-left:auto}
+.bn{display:none}body.auth nav,body.auth aside,body.auth .bn{display:none!important}.x{padding:16px;color:var(--mu)}.emp{padding:40px 16px;text-align:center;color:var(--mu)}
+@media(max-width:900px){aside{display:none}nav{display:none}.bn{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--bd);justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:9}.bn a{padding:8px 12px;font-size:22px}#app{padding-bottom:60px}}
+</style></head><body>
+<div id="app"><nav id="nav"></nav><main><div id="top"></div><div id="list"><div class="emp">불러오는 중…</div></div></main><aside id="side"></aside></div>
+<div class="bn" id="bn"></div><div id="modal"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL="https://wftdkqotomclxujgnibv.supabase.co";
+const SUPABASE_KEY="sb_publishable_EE974_ylYzTCPfxY6G18CQ_H6ujTI5C";
+function makeDb(url,key,pre=''){
+  const sb=supabase.createClient(url,key),T=()=>sb.from('docs'),rid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+  const docRef=(path)=>{const[c0,id]=path.split('/'),col=pre+c0;return{id,
+    async get(){const{data,error}=await T().select('data').eq('col',col).eq('id',id).maybeSingle();if(error)throw error;return{exists:!!data,id,data:()=>data&&data.data}},
+    async set(d){const{error}=await T().upsert({col,id,data:d});if(error)throw error},
+    async update(d){const s=await this.get();const{error}=await T().upsert({col,id,data:{...(s.data()||{}),...d}});if(error)throw error},
+    async delete(){const{error}=await T().delete().eq('col',col).eq('id',id);if(error)throw error}}};
+  const colRef=(col,f={w:[],o:null,l:null})=>({
+    orderBy(k,dir='asc'){return colRef(col,{...f,o:[k,dir]})},
+    limit(n){return colRef(col,{...f,l:n})},
+    where(k,op,v){return colRef(col,{...f,w:[...f.w,[k,op,v]]})},
+    async get(){let q=T().select('id,data').eq('col',col);if(f.o&&!f.w.length){q=q.order('data->>'+f.o[0],{ascending:f.o[1]!=='desc'});if(f.l)q=q.limit(f.l)}
+      const{data,error}=await q;if(error)throw error;let rows=data;
+      for(const[k,op,v]of f.w)rows=rows.filter(r=>op==='>'?r.data[k]>v:op==='<'?r.data[k]<v:r.data[k]===v);
+      if(f.o){const[k,d]=f.o;rows.sort((a,b)=>(a.data[k]>b.data[k]?1:-1)*(d==='desc'?-1:1))}
+      if(f.l)rows=rows.slice(0,f.l);
+      return{docs:rows.map(r=>({id:r.id,data:()=>r.data}))}},
+    onSnapshot(cb,eb){let tries=0;const run=()=>this.get().then(cb).catch(e=>{(eb||console.error)(e);if(tries++<3)setTimeout(run,3000*tries)});run();
+      const ch=sb.channel('c-'+col+'-'+rid()).on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=(p.new&&p.new.col)||(p.old&&p.old.col);if(c===col)run()}).subscribe();
+      return()=>sb.removeChannel(ch)},
+    async add(d){const id=rid(),r=docRef(col.slice(pre.length)+'/'+id);await r.set(d);return r}});
+  return{doc:docRef,collection:n=>colRef(pre+n),sb}
+}
+function makeAssets(sb){return{async upload(file){
+  const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,''),path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const{error}=await sb.storage.from('media').upload(path,file,{contentType:file.type});if(error)throw error;
+  return{url:sb.storage.from('media').getPublicUrl(path).data.publicUrl,contentType:file.type||'application/octet-stream'}}}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db,assets,me,U={},P={},N=[],D=[],V={t:'home'},TAB='fy',PT='p',M={},ready=false,RC={},RT={};
+const ME=()=>me&&U[me.id],nm=u=>U[u]?U[u].name:'알 수 없음',hd=u=>U[u]?U[u].handle:'unknown';
+const hue=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const av=(u,s)=>`<div class="av ${s||''}" style="background:hsl(${hue(u)} 55% 45%)" data-a="prof" data-id="${esc(u)}">${U[u]&&U[u].pfp?`<img src="${esc(U[u].pfp)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((nm(u)||'?')[0])}</div>`;
+const L=()=>Object.values(P).sort((a,b)=>b.ts-a.ts);
+const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'방금':s<3600?Math.floor(s/60)+'분':s<86400?Math.floor(s/3600)+'시간':new Date(t).toLocaleDateString('ko-KR',{month:'short',day:'numeric'})};
+const lk=t=>esc(t).replace(/(^|\s)#([\w가-힣]+)/g,'$1<a data-a="tag" data-v="$2">#$2</a>').replace(/(^|\s)@(\w+)/g,'$1<a data-a="hdl" data-v="$2">@$2</a>');
+const byH=h=>Object.keys(U).find(k=>U[k].handle===h);
+function idx(){RC={};RT={};for(const p of Object.values(P)){if(p.reply)RC[p.reply]=(RC[p.reply]||0)+1;const o=p.rt||p.quote;if(o)RT[o]=(RT[o]||0)+1}}
+function media(m){if(!m||!m.length)return'';return`<div class="md ${m.length>1?'g2':''}">${m.map(x=>x.v?`<video src="${esc(x.u)}" controls playsinline></video>`:`<img src="${esc(x.u)}" loading="lazy" alt="">`).join('')}</div>`}
+function card(p,emb){
+ if(p.rt){const o=P[p.rt];return`<div class="rtl">🔁 ${esc(nm(p.uid))}님이 리포스트했어요</div>`+(o?card(o):'<div class="x">삭제된 게시물입니다</div>')}
+ const me_=me.id,lkd=(p.likes||[]).includes(me_),rt=L().some(x=>x.rt===p.id&&x.uid===me_),bm=(ME().bookmarks||[]).includes(p.id);
+ const par=p.reply&&P[p.reply]?`<div class="mu">↪ @${esc(hd(P[p.reply].uid))}님에게 보내는 답글</div>`:'';
+ let q='';if(p.quote){const o=P[p.quote];q=o?`<div class="qt" data-a="open" data-id="${o.id}"><div class="nm">${av(o.uid,'sm')} <b>${esc(nm(o.uid))}</b> <span class="mu">@${esc(hd(o.uid))} · ${ago(o.ts)}</span></div><div class="tx">${lk(o.text)}</div>${media(o.media)}</div>`:'<div class="qt mu">삭제된 게시물입니다</div>'}
+ if(emb)return`<div class="qt"><b>${esc(nm(p.uid))}</b> <span class="mu">@${esc(hd(p.uid))}</span><div class="tx">${lk(p.text)}</div></div>`;
+ return`<article class="post" data-a="open" data-id="${p.id}">${av(p.uid)}<div class="pb"><div class="nm"><b data-a="prof" data-id="${esc(p.uid)}">${esc(nm(p.uid))}</b> <span class="mu">@${esc(hd(p.uid))} · ${ago(p.ts)}</span></div>${par}<div class="tx">${lk(p.text)}</div>${media(p.media)}${q}
+ <div class="act"><span data-a="reply" data-id="${p.id}">💬 ${RC[p.id]||''}</span><span class="r ${rt?'on':''}" data-a="rtm" data-id="${p.id}">🔁 ${RT[p.id]||''}</span><span class="l ${lkd?'on':''}" data-a="like" data-id="${p.id}">${lkd?'❤️':'🤍'} ${(p.likes||[]).length||''}</span><span class="b ${bm?'on':''}" data-a="bm" data-id="${p.id}">${bm?'🔖':'📑'}</span><span data-a="share" data-id="${p.id}">📤</span>${p.uid===me_?`<span data-a="del" data-id="${p.id}">🗑️</span>`:''}</div></div></article>`}
+function cmp(c,ph,btn){return`<div class="cmp">${av(me.id)}<div class="cb"><textarea id="t-${c}" data-c="${c}" maxlength="280" placeholder="${ph}"></textarea><div class="pv" id="pv-${c}"></div><div class="cr">${assets?`<label>📷<input type="file" hidden multiple accept="image/*,video/*" data-f="${c}"></label>`:'<span style="margin-right:auto"></span>'}<span class="mu" id="n-${c}">280</span><button class="btn ac" data-a="send" data-id="${c}">${btn}</button></div></div></div>`}
+const hdr=(t,b)=>`<div class="hd">${b?'<span style="cursor:pointer" data-a="back">←</span>':''}${t}</div>`;
+const tabs=(a,cur,act)=>`<div class="tabs">${a.map(x=>`<div class="${x[0]===cur?'on':''}" data-a="${act}" data-id="${x[0]}">${x[1]}</div>`).join('')}</div>`;
+function userRow(u){const f=(ME().following||[]).includes(u);return`<div class="ur" data-a="prof" data-id="${esc(u)}">${av(u)}<div style="flex:1"><b>${esc(nm(u))}</b><div class="mu">@${esc(hd(u))}</div><div class="mu">${esc(U[u].bio||'')}</div></div>${u!==me.id?`<button class="btn ${f?'ol':''}" data-a="fol" data-id="${esc(u)}">${f?'팔로잉':'팔로우'}</button>`:''}</div>`}
+function trends(){const c={},cut=Date.now()-864e5;let any=false;for(const p of L()){if(p.rt)continue;for(const m of (p.text||'').matchAll(/(?:^|\s)#([\w가-힣]+)/g)){c[m[1]]=(c[m[1]]||0)+1;if(p.ts>cut)any=true}}
+ const t=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6);return`<div class="box2"><h3>실시간 트렌드</h3>${t.length?t.map((x,i)=>`<div class="tr" data-a="tag" data-v="${esc(x[0])}"><div class="mu">${i+1} · 트렌드</div><b>#${esc(x[0])}</b><div class="mu">게시물 ${x[1]}개</div></div>`).join(''):'<div class="x">아직 해시태그가 없어요</div>'}</div>`}
+function who(){const f=ME().following||[],l=Object.keys(U).filter(u=>u!==me.id&&!f.includes(u)).slice(0,4);return`<div class="box2"><h3>팔로우 추천</h3>${l.length?l.map(userRow).join(''):'<div class="x">추천할 계정이 없어요</div>'}</div>`}
+const seen=()=>{try{return +localStorage.getItem('seen')||0}catch(e){return 0}};
+const unread=()=>N.filter(n=>n.ts>seen()).length;
+function shell(){const it=[['home','🏠','홈'],['explore','🔍','탐색'],['notifs','🔔','알림'],['msgs','✉️','쪽지'],['bm','🔖','북마크'],['me','👤','프로필']];const u=unread();
+ $('nav').innerHTML=`<div class="logo">𝕏</div>`+it.map(x=>`<a class="${V.t===x[0]||(x[0]==='me'&&V.t==='prof'&&V.u===me.id)?'on':''}" data-a="nav" data-id="${x[0]}">${x[1]} ${x[2]}${x[0]==='notifs'&&u?` <span class="dot">${u}</span>`:''}</a>`).join('')+`<a data-a="nav" data-id="home"><button class="btn ac" style="width:100%;padding:14px">게시하기</button></a><a data-a="theme">🌓 테마</a><a data-a="logout">🚪 로그아웃</a>`;
+ $('bn').innerHTML=it.map(x=>`<a data-a="nav" data-id="${x[0]}">${x[1]}${x[0]==='notifs'&&u?`<span class="dot">${u}</span>`:''}</a>`).join('');
+ $('side').innerHTML=(V.t==='explore'?'':trends())+who()}
+function go(t,o){V=Object.assign({t},o||{});scrollTo(0,0);let h='';
+ document.body.classList.toggle('auth',t==='auth');if(t==='auth'){const su=V.m==='s';$('top').innerHTML=`<div style="padding:40px 24px;max-width:380px;margin:auto"><div style="font-size:48px;font-weight:900;text-align:center">𝕏</div><h2 style="text-align:center">${su?'계정 만들기':'지금 일어나는 일'}</h2>${tabs([['l','로그인'],['s','회원가입']],su?'s':'l','amode')}<div style="margin-top:14px"><input class="i" id="ai" placeholder="아이디 (영문/숫자/_)" maxlength="15" autocapitalize="none" autocomplete="off">${su?'<input class="i" id="an" placeholder="이름(닉네임)" maxlength="30">':''}<input class="i" id="ap" type="password" inputmode="numeric" maxlength="4" placeholder="핀번호 (숫자 4자리)" autocomplete="off"><button class="btn ac" style="width:100%;padding:12px;margin-top:8px" data-a="${su?'dosignup':'dologin'}">${su?'가입하기':'로그인'}</button><div id="ae" style="color:var(--rd);margin-top:8px"></div></div></div>`;$('list').innerHTML='';return}
+ if(t==='setup')h=hdr('프로필을 만들어요')+`<div class="cb" style="padding:16px"><input class="i" id="sn" placeholder="이름" maxlength="30" value="${esc(me.name||'')}"><input class="i" id="sh" placeholder="아이디 (영문/숫자/_)" maxlength="15" value="${esc((me.name||'user').toLowerCase().replace(/[^a-z0-9_]/g,'')||'user'+Math.floor(Math.random()*999))}"><input class="i" id="sb" placeholder="소개" maxlength="100"><button class="btn ac" data-a="setup">시작하기</button><div id="se" style="color:var(--rd)"></div></div>`;
+ else if(t==='edit'){const u=ME();h=hdr('프로필 수정',1)+`<div class="cb" style="padding:16px"><input class="i" id="sn" value="${esc(u.name)}" maxlength="30">${av(me.id,'big')}<div style="margin:8px 0">${assets?'<label class="btn ol">📷 프로필 사진 바꾸기<input type="file" hidden accept="image/*" data-pf="1"></label>':''}</div><input class="i" id="sh" value="${esc(u.handle)}" disabled><input class="i" id="sb" value="${esc(u.bio||'')}" maxlength="100"><button class="btn ac" data-a="setup">저장</button> <button class="btn ol" data-a="logout">로그아웃</button><div id="se" style="color:var(--rd)"></div></div>`}
+ else if(t==='home')h=hdr('홈')+tabs([['fy','추천'],['fl','팔로잉']],TAB,'tab')+cmp('new','무슨 일이 일어나고 있나요?','게시하기');
+ else if(t==='explore')h=`<input class="i srch" id="q" placeholder="검색 (키워드, #해시태그, @계정)" value="${esc(V.q||'')}">`;
+ else if(t==='notifs'){h=hdr('알림');try{localStorage.setItem('seen',Date.now())}catch(e){}}
+ else if(t==='msgs')h=V.p?hdr(esc(nm(V.p)),1)+`<div class="cmp"><input class="i" id="dm" placeholder="새 쪽지 작성" style="margin:0"><button class="btn ac" data-a="dmsend">전송</button></div>`:hdr('쪽지');
+ else if(t==='bm')h=hdr('북마크');
+ else if(t==='flist')h=hdr(V.k==='f'?'팔로잉':'팔로워',1);
+ else if(t==='post'){const p=P[V.id];h=hdr('게시물',1)+(p?cmp('r:'+V.id,'답글을 남겨보세요','답글'):'')}
+ else if(t==='prof'){const u=U[V.u];if(!u){go('home');return}const fl=u.following||[],fr=Object.keys(U).filter(k=>(U[k].following||[]).includes(V.u)),f=(ME().following||[]).includes(V.u);
+  h=hdr(esc(u.name),1)+`<div style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:flex-end">${av(V.u,'big')}<div style="display:flex;gap:8px">${V.u===me.id?'<button class="btn ol" data-a="edit">프로필 수정</button>':`<button class="btn ol" data-a="dm" data-id="${esc(V.u)}">✉️</button><button class="btn ${f?'ol':''}" data-a="fol" data-id="${esc(V.u)}">${f?'팔로잉':'팔로우'}</button>`}</div></div><h2 style="margin:8px 0 0">${esc(u.name)}</h2><div class="mu">@${esc(u.handle)}</div><div class="tx">${lk(u.bio||'')}</div><div class="mu">📅 ${new Date(u.joined||Date.now()).toLocaleDateString('ko-KR')} 가입</div><div style="margin-top:6px"><a style="cursor:pointer" data-a="fl" data-id="f"><b>${fl.length}</b> <span class="mu">팔로잉</span></a> &nbsp; <a style="cursor:pointer" data-a="fl" data-id="r"><b>${fr.length}</b> <span class="mu">팔로워</span></a></div></div>`+tabs([['p','게시물'],['r','답글'],['m','미디어'],['l','좋아요']],PT,'ptab')}
+ $('top').innerHTML=h;shell();paint();const q=$('q');if(q){q.oninput=()=>{V.q=q.value;paint()}}}
+function paint(){if(!ready||!ME())return;const t=V.t,l=$('list');let h='';const me_=me.id;
+ if(t==='home'){const f=ME().following||[];h=L().filter(p=>!p.reply&&(TAB==='fy'||p.uid===me_||f.includes(p.uid))).map(p=>card(p)).join('')||'<div class="emp">아직 게시물이 없어요. 첫 글을 써보세요!</div>'}
+ else if(t==='explore'){const q=(V.q||'').trim().toLowerCase();if(!q)h=trends().replace('box2','box2" style="border:0')+who();else{const s=q.replace(/^[#@]/,'');const us=Object.keys(U).filter(u=>(U[u].name+U[u].handle).toLowerCase().includes(s));const ps=L().filter(p=>!p.rt&&(p.text||'').toLowerCase().includes(q));h=(q[0]==='#'?'':us.map(userRow).join(''))+ps.map(p=>card(p)).join('')||'<div class="emp">검색 결과가 없어요</div>'}}
+ else if(t==='notifs'){const ic={like:'❤️ 님이 좋아요를 눌렀어요',rt:'🔁 님이 리포스트했어요',quote:'❝ 님이 인용했어요',reply:'💬 님이 답글을 남겼어요',follow:'👤 님이 팔로우했어요'};h=N.slice().sort((a,b)=>b.ts-a.ts).map(n=>{const p=P[n.post];return`<div class="ur" data-a="${n.post?'open':'prof'}" data-id="${esc(n.post||n.from)}">${av(n.from)}<div><div><b>${esc(nm(n.from))}</b>${(ic[n.type]||'').replace(/^\S+/,'')} <span class="mu">${ago(n.ts)}</span></div>${p?`<div class="mu">${esc((p.text||'').slice(0,80))}</div>`:''}</div></div>`}).join('')||'<div class="emp">아직 알림이 없어요</div>'}
+ else if(t==='msgs'){if(V.p){h=D.filter(d=>(d.a===me_&&d.b===V.p)||(d.a===V.p&&d.b===me_)).sort((a,b)=>a.ts-b.ts).map(d=>`<div class="bub ${d.a===me_?'me':''}">${esc(d.text)}</div>`).join('')||'<div class="emp">첫 쪽지를 보내보세요</div>'}else{const m={};D.filter(d=>d.a===me_||d.b===me_).sort((a,b)=>a.ts-b.ts).forEach(d=>m[d.a===me_?d.b:d.a]=d);h=Object.entries(m).sort((a,b)=>b[1].ts-a[1].ts).map(([u,d])=>`<div class="ur" data-a="dm" data-id="${esc(u)}">${av(u)}<div><b>${esc(nm(u))}</b> <span class="mu">${ago(d.ts)}</span><div class="mu">${esc(d.text.slice(0,50))}</div></div></div>`).join('')+`<div class="x">새 대화 시작</div>`+Object.keys(U).filter(u=>u!==me_).map(userRow).join('')}}
+ else if(t==='bm')h=(ME().bookmarks||[]).map(i=>P[i]).filter(Boolean).map(p=>card(p)).join('')||'<div class="emp">저장한 게시물이 없어요</div>';
+ else if(t==='flist'){const u=U[V.u],a=V.k==='f'?(u.following||[]):Object.keys(U).filter(k=>(U[k].following||[]).includes(V.u));h=a.filter(k=>U[k]).map(userRow).join('')||'<div class="emp">아직 없어요</div>'}
+ else if(t==='post'){const p=P[V.id];h=p?`<div style="border-bottom:1px solid var(--bd)">${card(p)}</div>`+L().filter(x=>x.reply===V.id).reverse().map(x=>card(x)).join(''):'<div class="emp">삭제된 게시물입니다</div>'}
+ else if(t==='prof'){const u=V.u,a=L().filter(p=>{if(PT==='l')return(p.likes||[]).includes(u);if(p.uid!==u)return false;if(PT==='r')return!!p.reply;if(PT==='m')return(p.media||[]).length>0;return!p.reply});h=a.map(p=>card(p)).join('')||'<div class="emp">아직 없어요</div>'}
+ l.innerHTML=h;shell()}
+function refresh(){if(!ready)return;if(!me){let s;try{s=JSON.parse(localStorage.getItem('acct'))}catch(e){}if(s&&U[s.id]&&U[s.id].pin===s.h)return enter(s.id,s.h);if(V.t!=='auth')go('auth');return}if(!ME())return;idx();paint()}
+async function notify(to,type,post){if(to&&to!==me.id)await db.collection('notifs').add({to,from:me.id,type,post:post||'',ts:Date.now()})}
+async function upd(path,d){try{await db.doc(path).update(d)}catch(e){console.error(e)}}
+const tog=(a,x)=>(a||[]).includes(x)?a.filter(y=>y!==x):[...(a||[]),x];
+function modal(h){$('modal').innerHTML=h?`<div class="ov" data-a="mclose"><div class="bx" data-a="noop">${h}</div></div>`:''}
+const hs=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xk1:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function enter(id,h){me={id};try{localStorage.setItem('acct',JSON.stringify({id,h}))}catch(e){}db.collection('notifs').where('to','==',id).onSnapshot(s=>{N=s.docs.map(d=>d.data());refresh()});const w=()=>U[id]?go('home'):setTimeout(w,100);w()}
+const A={
+ nav:id=>id==='me'?go('prof',{u:me.id}):go(id),back:()=>history.length>1&&V.prev?go(V.prev.t,V.prev):go('home'),
+ tab:id=>{TAB=id;go('home')},ptab:id=>{PT=id;V.t==='prof'&&go('prof',{u:V.u})},mclose:()=>modal(''),noop:()=>{},
+ open:id=>go('post',{id,prev:V}),prof:id=>go('prof',{u:id,prev:V}),fl:id=>go('flist',{u:V.u,k:id,prev:V}),edit:()=>go('edit',{prev:V}),
+ hdl:(i,t)=>{const u=byH(t.dataset.v);u&&go('prof',{u})},tag:(i,t)=>go('explore',{q:'#'+t.dataset.v}),
+ theme:()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'},
+ amode:id=>go('auth',{m:id}),logout:()=>{try{localStorage.removeItem('acct')}catch(e){}location.reload()},
+ dologin:async()=>{const id=$('ai').value.trim().toLowerCase(),pin=$('ap').value,e=$('ae'),u=U[id];if(!/^\d{4}$/.test(pin)){e.textContent='핀번호는 숫자 4자리예요';return}const h=await hs(id+pin);if(!u||u.pin!==h){e.textContent='아이디 또는 핀번호가 맞지 않아요';return}enter(id,h)},
+ dosignup:async()=>{const id=$('ai').value.trim().toLowerCase(),n=$('an').value.trim(),pin=$('ap').value,e=$('ae');if(!/^\w{1,15}$/.test(id)){e.textContent='아이디는 영문/숫자/_ 15자 이하예요';return}if(!/^\d{4}$/.test(pin)){e.textContent='핀번호는 숫자 4자리예요';return}if(U[id]||byH(id)){e.textContent='이미 사용 중인 아이디예요';return}const h=await hs(id+pin);await db.doc('users/'+id).set({name:n||id,handle:id,bio:'',pin:h,following:[],bookmarks:[],joined:Date.now()});enter(id,h)},
+ like:async id=>{const p=P[id],on=!(p.likes||[]).includes(me.id);await upd('posts/'+id,{likes:tog(p.likes,me.id)});on&&notify(p.uid,'like',id)},
+ bm:id=>upd('users/'+me.id,{bookmarks:tog(ME().bookmarks,id)}),
+ share:async id=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);alert('링크를 복사했어요')}catch(e){alert('복사하지 못했어요')}},
+ del:async id=>{if(confirm('이 게시물을 삭제할까요?')){await db.doc('posts/'+id).delete();V.t==='post'&&go('home')}},
+ fol:async id=>{const f=ME().following||[],on=!f.includes(id);await upd('users/'+me.id,{following:tog(f,id)});on&&notify(id,'follow')},
+ dm:id=>go('msgs',{p:id,prev:V}),
+ dmsend:async()=>{const i=$('dm'),t=i.value.trim();if(!t)return;i.value='';await db.collection('dms').add({a:me.id,b:V.p,text:t,ts:Date.now()})},
+ reply:id=>{modal(card(P[id],1)+cmp('r:'+id,'답글을 남겨보세요','답글'));$('t-r:'+id).focus()},
+ rtm:id=>{const mine=L().find(x=>x.rt===id&&x.uid===me.id);modal(`<div class="ur" data-a="dort" data-id="${id}">🔁 <b>${mine?'리포스트 취소':'리포스트'}</b></div><div class="ur" data-a="quote" data-id="${id}">❝ <b>인용하기</b></div>`)},
+ dort:async id=>{modal('');const mine=L().find(x=>x.rt===id&&x.uid===me.id);if(mine)await db.doc('posts/'+mine.id).delete();else{await db.collection('posts').add({uid:me.id,rt:id,text:'',ts:Date.now(),likes:[]});notify(P[id].uid,'rt',id)}},
+ quote:id=>{modal(cmp('q:'+id,'코멘트를 추가하세요','게시하기')+`<div style="padding:0 16px 16px">${card(P[id],1)}</div>`);$('t-q:'+id).focus()},
+ setup:async()=>{const n=$('sn').value.trim(),h=$('sh').value.trim().replace(/^@/,''),b=$('sb').value.trim(),e=$('se');
+  if(!n||!/^\w{1,15}$/.test(h)){e.textContent='이름과 영문/숫자/_ 아이디를 입력해요';return}
+  const o=byH(h);if(o&&o!==me.id){e.textContent='이미 사용 중인 아이디예요';return}
+  const u=ME();if(u){await upd('users/'+me.id,{name:n,handle:h,bio:b});go('prof',{u:me.id})}else{V.done=1;await db.doc('users/'+me.id).set({name:n,handle:h,bio:b,following:[],bookmarks:[],joined:Date.now()});go('home')}},
+ send:async c=>{const ta=$('t-'+c),text=ta.value.trim(),m=M[c]||[];if(!text&&!m.length)return;const[k,id]=c.split(':');
+  const d={uid:me.id,text,media:m,ts:Date.now(),likes:[]};if(k==='r')d.reply=id;if(k==='q')d.quote=id;
+  ta.value='';M[c]=[];$('pv-'+c).innerHTML='';modal('');const r=await db.collection('posts').add(d);if(id&&P[id])notify(P[id].uid,k==='r'?'reply':'quote',r.id)}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='open'&&e.target.closest('a,video,textarea'))return;const f=A[t.dataset.a];if(f){e.stopPropagation();f(t.dataset.id,t)}});
+document.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){const n=$('n-'+c);n&&(n.textContent=280-e.target.value.length)}});
+document.addEventListener('change',async e=>{if(e.target.dataset.pf){try{const r=await assets.upload(e.target.files[0]);await upd('users/'+me.id,{pfp:r.url});go('edit')}catch(x){alert('업로드에 실패했어요')}return}const c=e.target.dataset.f;if(!c)return;M[c]=M[c]||[];for(const f of [...e.target.files].slice(0,4-M[c].length)){try{const r=await assets.upload(f),v=r.contentType.startsWith('video');M[c].push({u:r.url,v:v?1:0});$('pv-'+c).insertAdjacentHTML('beforeend',v?`<video src="${esc(r.url)}" muted></video>`:`<img src="${esc(r.url)}" alt="">`)}catch(x){alert('업로드에 실패했어요')}}e.target.value=''});
+(async()=>{
+ const to=setTimeout(()=>{if(!ready)$('list').innerHTML='<div class="emp">연결하지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'},10000);
+ try{db=makeDb(SUPABASE_URL,SUPABASE_KEY,'x_');assets=makeAssets(db.sb);
+  db.collection('users').onSnapshot(s=>{U={};s.docs.forEach(d=>U[d.id]=d.data());ready=true;clearTimeout(to);refresh()});
+  db.collection('posts').orderBy('ts','desc').limit(400).onSnapshot(s=>{P={};s.docs.forEach(d=>P[d.id]=Object.assign({id:d.id},d.data()));refresh()});
+  
+  db.collection('dms').limit(600).onSnapshot(s=>{D=s.docs.map(d=>d.data());ready&&V.t==='msgs'&&refresh()});
+ }catch(e){console.error(e)}
+})();
+</script></body></html>
