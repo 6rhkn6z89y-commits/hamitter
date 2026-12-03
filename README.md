@@ -1,3 +1,5 @@
+[ㅓㅓㅓ.html](https://github.com/user-attachments/files/35780395/default.html)
+<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>X 클론</title>
@@ -168,8 +170,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
 document.addEventListener('input',e=>{const c=e.target.dataset.c;if(c){const n=$('n-'+c);n&&(n.textContent=280-e.target.value.length)}});
 document.addEventListener('change',async e=>{if(e.target.dataset.pf){try{const r=await assets.upload(e.target.files[0]);await upd('users/'+me.id,{pfp:r.url});go('edit')}catch(x){alert('업로드에 실패했어요')}return}const c=e.target.dataset.f;if(!c)return;M[c]=M[c]||[];for(const f of [...e.target.files].slice(0,4-M[c].length)){try{const r=await assets.upload(f),v=r.contentType.startsWith('video');M[c].push({u:r.url,v:v?1:0});$('pv-'+c).insertAdjacentHTML('beforeend',v?`<video src="${esc(r.url)}" muted></video>`:`<img src="${esc(r.url)}" alt="">`)}catch(x){alert('업로드에 실패했어요')}}e.target.value=''});
 (async()=>{
- const to=setTimeout(()=>{if(!ready)$('list').innerHTML='<div class="emp">연결하지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'},10000);
- try{db=makeDb(SUPABASE_URL,SUPABASE_KEY,'x_');assets=makeAssets(db.sb);
+ const to=setTimeout(()=>{if(!ready&&!window._cerr)$('list').innerHTML='<div class="emp">연결하지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'},10000);
+ try{db=makeDb(SUPABASE_URL,SUPABASE_KEY,'x_');assets=makeAssets(db.sb);db.collection('users').get().catch(e=>{window._cerr=1;$('list').innerHTML='<div class="emp">연결 오류: '+esc((e&&(e.message||e.code))||'알 수 없음')+'</div>'});
   db.collection('users').onSnapshot(s=>{U={};s.docs.forEach(d=>U[d.id]=d.data());ready=true;clearTimeout(to);refresh()});
   db.collection('posts').orderBy('ts','desc').limit(400).onSnapshot(s=>{P={};s.docs.forEach(d=>P[d.id]=Object.assign({id:d.id},d.data()));refresh()});
   
